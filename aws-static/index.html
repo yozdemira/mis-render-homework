@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ali Ege Yozdemir -- CV</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#1c2430;--muted:#5d6b7c;--line:#e3e7ec;--accent:#1f5fbf;--soft:#e8f0fc}
+body.dark{--bg:#11151b;--card:#1a2029;--ink:#e6ebf2;--muted:#9aa7b7;--line:#2a323e;--accent:#6ea8ff;--soft:#1e2b40}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;transition:background .2s,color .2s}
+.wrap{max-width:860px;margin:24px auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:32px 36px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-size:30px}
+.title{color:var(--accent);font-weight:600}
+.meta{color:var(--muted);font-size:14px;margin-top:4px}
+a{color:var(--accent)}
+button{font-family:inherit;cursor:pointer}
+#theme{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0 0}
+.filters button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:13px}
+.filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:6px;margin:26px 0 12px}
+.item{margin-bottom:14px}
+.head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dates,.sub{color:var(--muted);font-size:14px}
+ul{margin:6px 0 0;padding-left:20px}
+li{font-size:14.5px;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--soft);color:var(--accent);border-radius:999px;padding:3px 10px;font-size:13px}
+.hidden{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;margin:16px 0}
+@media(max-width:600px){.card{padding:22px 18px}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="card">
+<div class="top">
+<div>
+<h1>Ali Ege Y&ouml;zdemir</h1>
+<div class="title">Management Information Systems Student &middot; AI Automation</div>
+<div class="meta">Istanbul, T&uuml;rkiye &middot; <a href="mailto:aliegeyozdemir@gmail.com">aliegeyozdemir@gmail.com</a></div>
+</div>
+<button id="theme" type="button">Dark mode</button>
+</div>
+
+<div class="filters" id="filters">
+<button type="button" class="on" data-f="all">All</button>
+<button type="button" data-f="education">Education</button>
+<button type="button" data-f="experience">Experience</button>
+<button type="button" data-f="projects">Projects</button>
+<button type="button" data-f="skills">Skills</button>
+<button type="button" data-f="leadership">Leadership</button>
+</div>
+
+<section data-s="education">
+<h2>Education</h2>
+<div class="item"><div class="head"><strong>Bo&#287;azi&ccedil;i University</strong><span class="dates">Expected June 2029</span></div>
+<div class="sub">BSc, Management Information Systems &middot; Istanbul, T&uuml;rkiye</div>
+<div class="sub">English Preparatory Year completed 2024 &middot; Rising 3rd year as of Summer 2027</div></div>
+<div class="item"><div class="head"><strong>Bornova Anatolian High School</strong><span class="dates">2020 &ndash; 2024</span></div>
+<div class="sub">High School Diploma &middot; &#304;zmir, T&uuml;rkiye</div></div>
+</section>
+
+<section data-s="experience">
+<h2>Experience</h2>
+<div class="item"><div class="head"><strong>AI Automation Specialist &amp; Personal Assistant</strong><span class="dates">June 2026 &ndash; Present</span></div>
+<div class="sub">Bitusta Information Technologies Inc. &middot; Istanbul</div>
+<ul>
+<li>Designed, built, and deployed the company's market-monitoring automation and its web dashboard, now in daily production use by the founder.</li>
+<li>Developed a voice AI agent that makes outbound sales calls, identifies prospects who are close to a deal, and connects them to a sales representative (built for IKON Menkul).</li>
+<li>Reverse-engineered existing Pine Script indicators and authored new Pine Script indicators for TradingView.</li>
+<li>Automated recurring internal calculations and operational workflows using LLM-based autonomous agents.</li>
+</ul></div>
+<div class="item"><div class="head"><strong>Brand Marketing Intern</strong><span class="dates">April 2026 &ndash; Present</span></div>
+<div class="sub">BRF M.I.C.E. &middot; Istanbul</div>
+<ul><li>Deliver brand activations and event content across a portfolio of 50+ events reaching 100,000+ total attendees.</li></ul></div>
+</section>
+
+<section data-s="projects">
+<h2>Projects</h2>
+<div class="item"><div class="head"><strong>TradingView Harmonic Pattern Alert Automation</strong></div>
+<div class="sub">Python &middot; Claude API &middot; Telegram Bot API</div>
+<ul>
+<li>Captures live TradingView charts across a multi-symbol watchlist, detects harmonic patterns with a fixed JSON schema and sends alerts to Telegram with a 0&ndash;100 confidence score.</li>
+<li>Four modules (capture, analyze, dedup, notify) with prompt caching to cut per-scan API cost.</li>
+<li>Self-monitoring safeguards: screen-drift detection, a three-strike circuit breaker and a code-level confidence threshold.</li>
+<li>Reduced manual chart-monitoring effort by an estimated 95%.</li>
+</ul></div>
+</section>
+
+<section data-s="skills">
+<h2>Skills</h2>
+<div class="item"><strong>Programming</strong><div class="chips"><span class="chip">Python</span><span class="chip">Pine Script</span><span class="chip">HTML</span><span class="chip">CSS</span></div></div>
+<div class="item"><strong>AI &amp; Automation</strong><div class="chips"><span class="chip">Claude API</span><span class="chip">LLM agents</span><span class="chip">Voice AI agents</span><span class="chip">Prompt engineering</span><span class="chip">Telegram Bot API</span></div></div>
+<div class="item"><strong>Tools</strong><div class="chips"><span class="chip">Git</span><span class="chip">Excel</span><span class="chip">Canva</span><span class="chip">Photoshop</span><span class="chip">CapCut</span></div></div>
+</section>
+
+<section data-s="leadership">
+<h2>Leadership &amp; Activities</h2>
+<div class="item"><div class="head"><strong>Bo&#287;azi&ccedil;i University Sports Committee</strong><span class="dates">Oct 2024 &ndash; Present</span></div>
+<div class="sub">Secretary General (June 2025 &ndash; Present) &middot; Board Member (Oct 2024 &ndash; May 2025)</div>
+<ul>
+<li>Lead marketing, social media, sponsorships and budgeting; secured &euro;60,000+ cash and &euro;300,000+ in-kind sponsorship and helped manage a &euro;1M+ cumulative event budget.</li>
+<li>Led organization of the 31st SnowBreak for 600 participants; organizing Sports Fest 2026.</li>
+</ul></div>
+<div class="item"><strong>Basketball</strong><div class="sub">10+ years competitive play, 500+ games, 5+ years team captain.</div></div>
+</section>
+</div>
+<footer>Hosted on AWS EC2 &middot; Ubuntu + Apache2 &middot; MIS 251</footer>
+</div>
+<script>
+var t=document.getElementById("theme");
+t.onclick=function(){var d=document.body.classList.toggle("dark");t.textContent=d?"Light mode":"Dark mode";};
+var bs=document.querySelectorAll("#filters button"),ss=document.querySelectorAll("section");
+bs.forEach(function(b){b.onclick=function(){
+bs.forEach(function(x){x.classList.toggle("on",x===b);});
+var f=b.getAttribute("data-f");
+ss.forEach(function(s){s.classList.toggle("hidden",f!=="all"&&s.getAttribute("data-s")!==f);});
+};});
+</script>
+</body>
+</html>
