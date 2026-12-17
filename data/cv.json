@@ -1,0 +1,79 @@
+{
+  "name": "Ali Ege Yözdemir",
+  "title": "Management Information Systems Student · AI Automation",
+  "location": "Istanbul, Türkiye",
+  "contact": {
+    "email": "aliegeyozdemir@gmail.com",
+    "linkedin": null
+  },
+  "summary": "Boğaziçi University MIS student who builds and ships AI automation: LLM agents, voice AI agents and market-monitoring tools used daily in production. Also experienced in marketing, sponsorship and large-scale event organization.",
+  "education": [
+    {
+      "school": "Boğaziçi University",
+      "degree": "BSc, Management Information Systems",
+      "location": "Istanbul, Türkiye",
+      "dates": "Expected June 2029",
+      "details": "English Preparatory Year completed 2024 · Rising 3rd year as of Summer 2027"
+    },
+    {
+      "school": "Bornova Anatolian High School",
+      "degree": "High School Diploma",
+      "location": "İzmir, Türkiye",
+      "dates": "2020 – 2024",
+      "details": ""
+    }
+  ],
+  "experience": [
+    {
+      "company": "Bitusta Information Technologies Inc.",
+      "role": "AI Automation Specialist & Personal Assistant",
+      "location": "Istanbul, Türkiye",
+      "dates": "June 2026 – Present",
+      "bullets": [
+        "Designed, built, and deployed the company's market-monitoring automation and its web dashboard, now in daily production use by the founder.",
+        "Developed a voice AI agent that makes outbound sales calls, identifies prospects who are close to a deal during the conversation, and connects them to a sales representative (built for IKON Menkul).",
+        "Reverse-engineered the behavior of existing Pine Script indicators to reconstruct their logic, and authored new Pine Script indicators for TradingView.",
+        "Automated recurring internal calculations and repetitive operational workflows using LLM-based autonomous agents, removing daily manual work for the team."
+      ]
+    },
+    {
+      "company": "BRF M.I.C.E.",
+      "role": "Brand Marketing Intern",
+      "location": "Istanbul, Türkiye",
+      "dates": "April 2026 – Present",
+      "bullets": [
+        "Deliver brand activations and event content across a portfolio of 50+ events reaching 100,000+ total attendees."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "TradingView Harmonic Pattern Alert Automation",
+      "stack": "Python · Claude API · Telegram Bot API",
+      "bullets": [
+        "Captures live TradingView charts across a multi-symbol watchlist and extracts harmonic patterns (Gartley, Bat, Butterfly, Crab, Shark, Cypher) using a fixed JSON schema; sends fresh-pattern alerts to Telegram with chart image, timeframe and a 0–100 confidence score.",
+        "Four modules (capture, analyze, dedup, notify) with prompt caching to cut per-scan API cost and row-indexed state tracking.",
+        "Self-monitoring safeguards: screen-drift detection at no API cost, a three-strike failure circuit breaker, and a code-level confidence threshold.",
+        "Reduced manual multi-symbol chart-monitoring effort by an estimated 95%."
+      ]
+    }
+  ],
+  "skills": {
+    "Programming": ["Python", "Pine Script", "HTML", "CSS"],
+    "AI & Automation": ["Claude API (vision, tool use, structured output)", "Prompt caching", "LLM autonomous agents", "Voice AI agents", "Prompt engineering", "Telegram Bot API"],
+    "Tools": ["Git", "Excel", "Canva", "Adobe Photoshop", "CapCut"]
+  },
+  "leadership": [
+    {
+      "organization": "Boğaziçi University Sports Committee",
+      "role": "Secretary General (June 2025 – Present) · Board Member (Oct 2024 – May 2025)",
+      "bullets": [
+        "Lead marketing, social media, sponsorships and budgeting; secured €60,000+ cash and €300,000+ in-kind sponsorship across committee roles and helped manage a €1M+ cumulative event budget.",
+        "Led organization of the 31st SnowBreak for 600 participants; organizing Sports Fest 2026, one of Türkiye's largest student festivals."
+      ]
+    }
+  ],
+  "interests": [
+    "Basketball: 10+ years of competitive play (Manisa BBSK, Bornova Anatolian HS, Boğaziçi University), 500+ games, 5+ years team captain, one year as youth assistant coach."
+  ]
+}

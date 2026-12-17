@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ali Ege Yözdemir — CV & Resume Assistant</title>
+<style>
+  :root {
+    --bg: #f4f5f7; --card: #ffffff; --ink: #1c2430; --muted: #5d6b7c;
+    --line: #e3e7ec; --accent: #1f5fbf; --accent-soft: #e8f0fc;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+         background: var(--bg); color: var(--ink); line-height: 1.5; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr);
+            gap: 20px; max-width: 1280px; margin: 0 auto; padding: 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  .cv { padding: 32px 36px; }
+  .cv h1 { margin: 0; font-size: 30px; letter-spacing: -0.5px; }
+  .cv .title { color: var(--accent); font-weight: 600; margin-top: 2px; }
+  .cv .meta { color: var(--muted); font-size: 14px; margin-top: 6px; }
+  .cv .meta a { color: var(--accent); }
+  .cv .summary { margin: 18px 0 0; }
+  .cv h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted);
+           border-bottom: 1px solid var(--line); padding-bottom: 6px; margin: 28px 0 12px; }
+  .item { margin-bottom: 16px; }
+  .item-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .item-head strong { font-size: 15.5px; }
+  .item-head .dates { color: var(--muted); font-size: 13.5px; white-space: nowrap; }
+  .item .sub { color: var(--muted); font-size: 14px; }
+  .item ul { margin: 6px 0 0; padding-left: 20px; }
+  .item li { margin-bottom: 4px; font-size: 14.5px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+  .chip { background: var(--accent-soft); color: var(--accent); border-radius: 999px;
+          padding: 3px 10px; font-size: 13px; }
+  .skill-group { font-weight: 600; font-size: 14px; }
+
+  .chat { display: flex; flex-direction: column; height: calc(100vh - 40px);
+          position: sticky; top: 20px; }
+  .chat header { padding: 16px 18px; border-bottom: 1px solid var(--line); }
+  .chat header h3 { margin: 0; font-size: 17px; }
+  .chat header p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+  .messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .msg { max-width: 88%; padding: 9px 13px; border-radius: 12px; font-size: 14.5px; white-space: pre-wrap; }
+  .msg.user { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 4px; }
+  .msg.model { align-self: flex-start; background: #eef1f5; border-bottom-left-radius: 4px; }
+  .msg.error { align-self: flex-start; background: #fdecec; color: #9b1c1c; }
+  .quick { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px 10px; }
+  .quick button { border: 1px solid var(--line); background: #fff; border-radius: 999px;
+                  padding: 5px 11px; font-size: 13px; cursor: pointer; color: var(--ink); }
+  .quick button:hover { border-color: var(--accent); color: var(--accent); }
+  form { display: flex; gap: 8px; padding: 12px 16px 16px; border-top: 1px solid var(--line); }
+  input[type=text] { flex: 1; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+                     font-size: 14.5px; font-family: inherit; }
+  input[type=text]:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+  form button { background: var(--accent); color: #fff; border: 0; border-radius: 10px;
+                padding: 0 16px; font-size: 14.5px; cursor: pointer; }
+  form button:disabled { opacity: .55; cursor: default; }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .chat { height: 560px; position: static; }
+    .cv { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <main class="card cv" id="cv"><p>Loading CV…</p></main>
+
+  <aside class="card chat">
+    <header>
+      <h3>Resume Assistant</h3>
+      <p>Ask me anything about this CV — powered by Google Gemini.</p>
+    </header>
+    <div class="messages" id="messages">
+      <div class="msg model">Hi! I can answer questions about Ali Ege's education, experience, projects and skills. Türkçe de sorabilirsiniz.</div>
+    </div>
+    <div class="quick" id="quick">
+      <button type="button">What is his AI experience?</button>
+      <button type="button">Summarize his projects</button>
+      <button type="button">What leadership roles has he held?</button>
+    </div>
+    <form id="chat-form">
+      <input type="text" id="input" placeholder="Type your question…" maxlength="1000" autocomplete="off">
+      <button type="submit" id="send">Send</button>
+    </form>
+  </aside>
+</div>
+
+<script>
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  const bullets = (list) => list && list.length
+    ? "<ul>" + list.map((b) => `<li>${esc(b)}</li>`).join("") + "</ul>" : "";
+
+  function renderCV(cv) {
+    const c = cv.contact || {};
+    const contact = [esc(cv.location)];
+    if (c.email) contact.push(`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`);
+    if (c.linkedin) contact.push(`<a href="${esc(c.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`);
+
+    let html = `<h1>${esc(cv.name)}</h1>
+      <div class="title">${esc(cv.title)}</div>
+      <div class="meta">${contact.join(" · ")}</div>
+      <p class="summary">${esc(cv.summary)}</p>`;
+
+    html += "<h2>Education</h2>" + cv.education.map((e) => `
+      <div class="item"><div class="item-head"><strong>${esc(e.school)}</strong>
+      <span class="dates">${esc(e.dates)}</span></div>
+      <div class="sub">${esc(e.degree)} · ${esc(e.location)}</div>
+      ${e.details ? `<div class="sub">${esc(e.details)}</div>` : ""}</div>`).join("");
+
+    html += "<h2>Experience</h2>" + cv.experience.map((x) => `
+      <div class="item"><div class="item-head"><strong>${esc(x.role)}</strong>
+      <span class="dates">${esc(x.dates)}</span></div>
+      <div class="sub">${esc(x.company)} · ${esc(x.location)}</div>${bullets(x.bullets)}</div>`).join("");
+
+    html += "<h2>Projects</h2>" + cv.projects.map((p) => `
+      <div class="item"><div class="item-head"><strong>${esc(p.name)}</strong></div>
+      <div class="sub">${esc(p.stack)}</div>${bullets(p.bullets)}</div>`).join("");
+
+    html += "<h2>Skills</h2>" + Object.entries(cv.skills).map(([group, items]) => `
+      <div class="skill-group">${esc(group)}</div>
+      <div class="chips">${items.map((i) => `<span class="chip">${esc(i)}</span>`).join("")}</div>`).join("");
+
+    html += "<h2>Leadership & Activities</h2>" + cv.leadership.map((l) => `
+      <div class="item"><div class="item-head"><strong>${esc(l.organization)}</strong></div>
+      <div class="sub">${esc(l.role)}</div>${bullets(l.bullets)}</div>`).join("");
+
+    if (cv.interests && cv.interests.length)
+      html += "<h2>Interests</h2>" + bullets(cv.interests);
+
+    document.getElementById("cv").innerHTML = html;
+  }
+
+  fetch("/api/cv").then((r) => r.json()).then(renderCV).catch(() => {
+    document.getElementById("cv").innerHTML = "<p>Could not load CV data.</p>";
+  });
+
+  const messages = document.getElementById("messages");
+  const form = document.getElementById("chat-form");
+  const input = document.getElementById("input");
+  const send = document.getElementById("send");
+  const history = [];
+
+  function addMsg(role, text) {
+    const div = document.createElement("div");
+    div.className = "msg " + role;
+    div.textContent = text;
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+    return div;
+  }
+
+  async function ask(text) {
+    text = text.trim();
+    if (!text || send.disabled) return;
+    addMsg("user", text);
+    input.value = "";
+    send.disabled = true;
+    const thinking = addMsg("model", "Thinking…");
+    try {
+      const r = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: text, history }),
+      });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Request failed");
+      thinking.textContent = data.reply;
+      history.push({ role: "user", text }, { role: "model", text: data.reply });
+    } catch (err) {
+      thinking.className = "msg error";
+      thinking.textContent = "Sorry, something went wrong: " + err.message;
+    } finally {
+      send.disabled = false;
+      input.focus();
+    }
+  }
+
+  form.addEventListener("submit", (e) => { e.preventDefault(); ask(input.value); });
+  document.querySelectorAll("#quick button").forEach((b) =>
+    b.addEventListener("click", () => ask(b.textContent)));
+</script>
+</body>
+</html>

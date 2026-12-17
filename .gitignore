@@ -1,0 +1,11 @@
+# secrets -- NEVER commit
+.env
+.env.*
+!.env.example
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.claude/
